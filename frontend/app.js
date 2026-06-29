@@ -171,6 +171,22 @@ function validateClientSide(validationType, value) {
       }
       break;
 
+    case 'pre_enrolment_id':
+      if (!/^\d{14}$/.test(v)) {
+        return { isValid: false, message: selectedLang === 'hi'
+          ? 'पूर्व-नामांकन आईडी ठीक 14 अंकों की होनी चाहिए।'
+          : 'Pre-Enrolment ID must be exactly 14 digits.' };
+      }
+      break;
+
+    case 'uid_eid':
+      if (!/^(\d{12}|\d{14}|\d{28})$/.test(v)) {
+        return { isValid: false, message: selectedLang === 'hi'
+          ? 'यह 12-अंकीय आधार, 14-अंकीय EID या 28-अंकीय EID + टाइमस्टैम्प होना चाहिए।'
+          : 'Must be a 12-digit Aadhaar, 14-digit EID, or 28-digit EID + timestamp.' };
+      }
+      break;
+
     /* 10-digit mobile */
     case 'mobile':
       if (!/^\d{10}$/.test(v)) {

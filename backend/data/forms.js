@@ -39,7 +39,7 @@ const forms = {
         label_hi: 'पूर्व-नामांकन आईडी:',
         explanation_en: 'Please enter your 14-digit Pre-Enrolment ID.',
         explanation_hi: 'कृपया अपना 14 अंकों का पूर्व-नामांकन आईडी दर्ज करें।',
-        type: 'text', validation: 'required',
+        type: 'text', validation: 'pre_enrolment_id',
         condition: (ans) => ans.pre_enrolment_id_has && ans.pre_enrolment_id_has.toLowerCase() === 'yes'
       },
 
@@ -69,7 +69,7 @@ const forms = {
         label_hi: 'अपना ईआईडी या आधार नंबर दर्ज करें',
         explanation_en: (ans) => `Please enter your ${ans.id_type_update || 'ID'} number clearly.`,
         explanation_hi: (ans) => `कृपया अपना ${ans.id_type_update || 'ID'} नंबर स्पष्ट रूप से दर्ज करें।`,
-        type: 'text', validation: 'required',
+        type: 'text', validation: 'uid_eid',
         condition: (ans) => ans.app_type && ans.app_type.toLowerCase() === 'update'
       },
       {

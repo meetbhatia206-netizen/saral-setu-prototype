@@ -16,6 +16,21 @@ function validateAnswer(validationType, value) {
       }
       break;
 
+    case 'pre_enrolment_id':
+      const preEnrolmentRegex = /^\d{14}$/;
+      if (!preEnrolmentRegex.test(strValue)) {
+        return { isValid: false, message: 'Pre-Enrolment ID must be exactly 14 digits.' };
+      }
+      break;
+
+    case 'uid_eid':
+      // Enrolment ID (EID) is 14 or 28 digits, Aadhaar is 12 digits
+      const uidEidRegex = /^(\d{12}|\d{14}|\d{28})$/;
+      if (!uidEidRegex.test(strValue)) {
+        return { isValid: false, message: 'Must be a 12-digit Aadhaar, 14-digit EID, or 28-digit EID + timestamp.' };
+      }
+      break;
+
     case 'mobile':
       const mobileRegex = /^\d{10}$/;
       if (!mobileRegex.test(strValue)) {
